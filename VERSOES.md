@@ -7,6 +7,13 @@ O trabalho foi desenvolvido entre **agosto e dezembro de 2026**. As versões ant
 | Data | Atividade |
 |---|---|
 | 18/08/2026 | Planejamento inicial do trabalho, dividido em oito etapas. |
+| 03/09/2026 | Organização da documentação da PsiConnect em oito etapas. |
+| 03/09/2026 | Estruturação do projeto acadêmico de Análise Orientada a Objetos. |
+| 15/09/2026 | Finalização e aprovação do diagrama de contexto. |
+| 15/09/2026 | Definição dos atores: Administrador, Psicólogo, Cliente/Paciente, Atendente e Serviço Externo de Notificação. |
+| 25/09/2026 | Estudo dos requisitos e conceitos de modelagem orientada a objetos. |
+| 25/09/2026 | Estudo da delimitação do sistema, generalização e documentação dos casos de uso. |
+| 25/09/2026 | Revisão dos conceitos de diagramas de classes, casos de uso e sequência. |
 | 19/10/2026 | Registro dos documentos das oito etapas já desenvolvidos. |
 | 19/10/2026 | Conclusão do diagrama de contexto. |
 | 19/10/2026 | Revisão dos diagramas e identificação de ajustes necessários. |
