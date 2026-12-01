@@ -1,0 +1,67 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title Diagrama de Atividades — UC-010 Criar Agendamento
+|Paciente|
+start
+:Acessar área de agendamentos;
+:Selecionar psicólogo;
+|Sistema PsiConnect|
+:Consultar horários disponíveis;
+:Exibir horários disponíveis;
+|Paciente|
+:Selecionar horário;
+:Solicitar criação do agendamento;
+|Sistema PsiConnect|
+:Validar disponibilidade e regras de negócio;
+if (Horário disponível?) then ([Não])
+  :Exibir mensagem "Horário indisponível";
+  |Paciente|
+  :Visualizar mensagem de erro;
+  end
+else ([Sim])
+endif
+if (Regras de negócio atendidas?) then ([Não])
+  :Exibir mensagem "Agendamento não permitido";
+  |Paciente|
+  :Visualizar mensagem de erro;
+  end
+else ([Sim])
+endif
+:Registrar agendamento com status CRIADO;
+note right: O registro deve respeitar as restrições de integridade\ne impedir agendamentos ativos duplicados.
+:Persistir agendamento;
+if (Persistência realizada com sucesso?) then ([Não])
+  :Exibir mensagem "Não foi possível criar o agendamento";
+  |Paciente|
+  :Visualizar mensagem de erro;
+  end
+else ([Sim])
+endif
+fork
+  :Registrar evento de auditoria\nCRIAR_AGENDAMENTO · SUCESSO\nusuário: paciente autenticado;
+  :Finalizar registro de auditoria;
+fork again
+  :Criar solicitação de notificação;
+  :Enviar solicitação ao serviço externo;
+  |Serviço Externo de Notificações|
+  :Processar envio da notificação;
+  :Retornar resultado do envio;
+  |Sistema PsiConnect|
+  :Verificar resultado da notificação;
+  if (Notificação enviada?) then ([Sim])
+    :Registrar status ENVIADA;
+  else ([Não])
+    :Registrar status FALHA;
+    note right: A falha no envio da notificação\nnão desfaz o agendamento já criado.
+  endif
+end fork
+:Exibir mensagem "Agendamento criado com sucesso";
+note right: O agendamento permanece com status CRIADO.\nA confirmação ocorre posteriormente no UC-012.
+|Paciente|
+:Visualizar confirmação da criação;
+stop
+@enduml

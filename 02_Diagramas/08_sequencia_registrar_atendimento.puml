@@ -1,0 +1,71 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title UC-014 — Registrar Atendimento
+
+actor Psicologo #DDF0C4
+participant TelaRegistroAtendimento <<boundary>> #D6E8FA
+participant AtendimentoController <<control>> #E4E1FA
+participant AtendimentoService <<service>> #FAD7C9
+participant AgendamentoRepository <<repository>> #FAE6BF
+participant AtendimentoRepository <<repository>> #C6EFE0
+participant AuditoriaService <<service>> #E4E3DE
+
+Psicologo -> TelaRegistroAtendimento : acessarAgenda()
+TelaRegistroAtendimento -> AtendimentoController : consultarAgenda(idPsicologo)
+AtendimentoController -> AtendimentoService : listarAgendamentos(idPsicologo)
+AtendimentoService -> AgendamentoRepository : buscarPorPsicologo(idPsicologo)
+AgendamentoRepository --> AtendimentoService : listaAgendamentos
+AtendimentoService --> AtendimentoController : listaAgendamentos
+AtendimentoController -> TelaRegistroAtendimento : exibirAgenda(listaAgendamentos)
+TelaRegistroAtendimento -> Psicologo : apresentarAgenda()
+Psicologo -> TelaRegistroAtendimento : selecionarAgendamento(idAgendamento)
+Psicologo -> TelaRegistroAtendimento : solicitarRegistroAtendimento()
+TelaRegistroAtendimento -> AtendimentoController : registrarAtendimento(idAgendamento, idPsicologo)
+AtendimentoController -> AtendimentoService : validarRegistro(idAgendamento, idPsicologo)
+AtendimentoService -> AgendamentoRepository : buscarPorId(idAgendamento)
+AgendamentoRepository --> AtendimentoService : dadosAgendamento
+AtendimentoService -> AtendimentoRepository : buscarPorAgendamento(idAgendamento)
+AtendimentoRepository --> AtendimentoService : atendimentoExistenteOuNulo
+AtendimentoService --> AtendimentoController : resultadoValidacao(existe, pertencePsicologo, statusPermitido, horarioValido, atendimentoJaRegistrado)
+alt [existe && pertencePsicologo && statusPermitido && horarioValido && !atendimentoJaRegistrado]
+AtendimentoController -> AtendimentoService : registrar(idAgendamento, idPsicologo)
+note over AtendimentoController, AtendimentoService : Persistir atendimento e concluir agendamento na mesma\ntransação; em caso de falha, desfazer ambas as\nalterações.
+AtendimentoService -> AtendimentoRepository : salvarAtendimento(idAgendamento, status="REALIZADO")
+AtendimentoRepository --> AtendimentoService : atendimentoRegistrado(idAtendimento)
+AtendimentoService -> AgendamentoRepository : atualizarStatus(idAgendamento, "CONCLUIDO")
+AgendamentoRepository --> AtendimentoService : agendamentoAtualizado
+alt [transacaoConcluida]
+AtendimentoService --> AtendimentoController : registroConcluido(idAtendimento)
+AtendimentoController -> AuditoriaService : registrarEvento(idUsuario, "REGISTRAR_ATENDIMENTO", "SUCESSO")
+AuditoriaService --> AtendimentoController : auditoriaRegistrada
+AtendimentoController -> TelaRegistroAtendimento : exibirSucesso(idAtendimento)
+TelaRegistroAtendimento -> Psicologo : mostrarMensagem("Atendimento registrado com sucesso")
+else [falhaNaTransacao]
+AtendimentoService -> AtendimentoService : desfazerTransacao()
+AtendimentoService --> AtendimentoController : falhaNaTransacao
+AtendimentoController -> TelaRegistroAtendimento : exibirErro("Não foi possível registrar o atendimento")
+TelaRegistroAtendimento -> Psicologo : mostrarMensagem(erro)
+note over Psicologo, TelaRegistroAtendimento : Nenhum atendimento REALIZADO é mantido e o agendamento permanece CONFIRMADO
+end
+else [!existe]
+AtendimentoController -> TelaRegistroAtendimento : exibirErro("Agendamento não encontrado")
+TelaRegistroAtendimento -> Psicologo : mostrarMensagem(erro)
+note over Psicologo, TelaRegistroAtendimento : Nenhum atendimento é criado
+else [existe && !pertencePsicologo]
+AtendimentoController -> TelaRegistroAtendimento : exibirErro("Você não tem permissão para registrar este atendimento")
+TelaRegistroAtendimento -> Psicologo : mostrarMensagem(erro)
+note over Psicologo, TelaRegistroAtendimento : Nenhum atendimento é criado
+else [existe && pertencePsicologo && (!statusPermitido || !horarioValido)]
+AtendimentoController -> TelaRegistroAtendimento : exibirErro("Este agendamento não permite registrar o atendimento")
+TelaRegistroAtendimento -> Psicologo : mostrarMensagem(erro)
+note over Psicologo, TelaRegistroAtendimento : Nenhum atendimento é criado e o agendamento não é alterado
+else [existe && pertencePsicologo && statusPermitido && horarioValido && atendimentoJaRegistrado]
+AtendimentoController -> TelaRegistroAtendimento : exibirErro("Já existe um atendimento registrado para este agendamento")
+TelaRegistroAtendimento -> Psicologo : mostrarMensagem(erro)
+note over Psicologo, TelaRegistroAtendimento : Nenhum registro é duplicado
+end
+@enduml

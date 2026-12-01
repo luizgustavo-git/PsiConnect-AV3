@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1260" viewBox="0 0 2000 1260" font-family="Fira Sans, sans-serif">
+<defs>
+<marker id="tri" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L19,10 L1,19 Z" fill="#14141a" stroke="#b8b5aa" stroke-width="1.6"/></marker>
+<marker id="diaO" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,7 L12,1 L23,7 L12,13 Z" fill="#14141a" stroke="#b8b5aa" stroke-width="1.5"/></marker>
+<marker id="diaF" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,7 L12,1 L23,7 L12,13 Z" fill="#e8e6e1" stroke="#e8e6e1" stroke-width="1"/></marker>
+<marker id="openInc" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L13,7 L1,13" fill="none" stroke="#8f86e6" stroke-width="1.6"/></marker>
+<marker id="openExt" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L13,7 L1,13" fill="none" stroke="#2fbf8f" stroke-width="1.6"/></marker>
+<marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L13,7 L1,13" fill="none" stroke="#b8b5aa" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#14141a"/>
+<text x="25.0" y="30.0" font-size="19" fill="#e8e6e1" text-anchor="start" font-weight="normal">Segurança</text>
+<text x="1662.0" y="30.0" font-size="19" fill="#e8e6e1" text-anchor="start" font-weight="normal">Controle e integração</text>
+<text x="418.0" y="528.0" font-size="19" fill="#e8e6e1" text-anchor="start" font-weight="normal">Cadastros</text>
+<text x="25.0" y="880.0" font-size="19" fill="#e8e6e1" text-anchor="start" font-weight="normal">Agenda</text>
+<rect x="25.0" y="50.0" width="313.0" height="150.0" rx="4" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="181.5" y="75.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Permissao</text>
+<polyline points="25.0,88.0 338.0,88.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="38.0" y="111.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idPermissao: Long</text>
+<text x="38.0" y="132.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-codigo: String</text>
+<text x="38.0" y="153.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-descricao: String</text>
+<polyline points="25.0,167.0 338.0,167.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="38.0" y="188.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+consultarDescricao(): String</text>
+<rect x="418.0" y="50.0" width="313.0" height="171.0" rx="4" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="574.5" y="75.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Perfil</text>
+<polyline points="418.0,88.0 731.0,88.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="431.0" y="111.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idPerfil: Long</text>
+<text x="431.0" y="132.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-nome: String</text>
+<text x="431.0" y="153.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-descricao: String</text>
+<polyline points="418.0,167.0 731.0,167.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="431.0" y="188.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+associarPermissao(p: Permissao): void</text>
+<text x="431.0" y="209.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+removerPermissao(p: Permissao): void</text>
+<rect x="812.0" y="50.0" width="313.0" height="234.0" rx="4" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="968.5" y="75.0" font-size="16" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Usuario</text>
+<polyline points="812.0,88.0 1125.0,88.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="825.0" y="111.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idUsuario: Long</text>
+<text x="825.0" y="132.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">-email: String</text>
+<text x="825.0" y="153.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">-senhaHash: String</text>
+<text x="825.0" y="174.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">-status: String</text>
+<polyline points="812.0,188.0 1125.0,188.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="825.0" y="209.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">+autenticar(email, senha): Boolean</text>
+<text x="825.0" y="230.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">+encerrarSessao(): void</text>
+<text x="825.0" y="251.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">+alterarDados(): void</text>
+<text x="825.0" y="272.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">+alterarStatus(novoStatus: String): void</text>
+<rect x="1662.0" y="50.0" width="313.0" height="171.0" rx="4" fill="#2e2d2a" stroke="#85837b" stroke-width="1.3"/>
+<text x="1818.5" y="75.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Auditoria</text>
+<polyline points="1662.0,88.0 1975.0,88.0" fill="none" stroke="#85837b" stroke-width="1"/>
+<text x="1675.0" y="111.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idAuditoria: Long</text>
+<text x="1675.0" y="132.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-acao: String</text>
+<text x="1675.0" y="153.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-dataHora: DateTime</text>
+<text x="1675.0" y="174.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-resultado: String</text>
+<polyline points="1662.0,188.0 1975.0,188.0" fill="none" stroke="#85837b" stroke-width="1"/>
+<text x="1675.0" y="209.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+registrarEvento(): void</text>
+<rect x="812.0" y="326.0" width="313.0" height="168.0" rx="4" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="968.5" y="351.0" font-size="16" fill="#e8e6e1" text-anchor="middle" font-weight="normal" font-style="italic">CadastroPessoa</text>
+<text x="968.5" y="371.0" font-size="13" fill="#a9a7a0" text-anchor="middle" font-weight="normal" font-style="italic">{abstract}</text>
+<polyline points="812.0,382.0 1125.0,382.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="825.0" y="405.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">#nome: String</text>
+<text x="825.0" y="426.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">#status: String</text>
+<polyline points="812.0,440.0 1125.0,440.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="825.0" y="461.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">+alterarStatus(novoStatus: String): void</text>
+<text x="825.0" y="482.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">+estaAtivo(): Boolean</text>
+<rect x="418.0" y="548.0" width="313.0" height="234.0" rx="4" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="574.5" y="573.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Psicologo</text>
+<polyline points="418.0,586.0 731.0,586.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="431.0" y="609.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idPsicologo: Long</text>
+<text x="431.0" y="630.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-areaAtuacao: String</text>
+<text x="431.0" y="651.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-crp: String</text>
+<polyline points="418.0,665.0 731.0,665.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="431.0" y="686.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+gerenciarDisponibilidade(): void</text>
+<text x="431.0" y="707.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+consultarAgenda(): void</text>
+<text x="431.0" y="728.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+registrarAtendimento(): void</text>
+<text x="431.0" y="749.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+gerenciarPerfilProfissional(): void</text>
+<text x="431.0" y="770.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+consultarPacientesVinculados(): void</text>
+<rect x="812.0" y="548.0" width="313.0" height="192.0" rx="4" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="968.5" y="573.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">VinculoPsicologoPaciente</text>
+<polyline points="812.0,586.0 1125.0,586.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="825.0" y="609.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idVinculo: Long</text>
+<text x="825.0" y="630.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-dataInicio: Date</text>
+<text x="825.0" y="651.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-dataFim: Date</text>
+<text x="825.0" y="672.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-status: String</text>
+<polyline points="812.0,686.0 1125.0,686.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="825.0" y="707.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+ativarVinculo(): void</text>
+<text x="825.0" y="728.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+encerrarVinculo(): void</text>
+<rect x="1206.0" y="548.0" width="313.0" height="171.0" rx="4" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="1362.5" y="573.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Paciente</text>
+<polyline points="1206.0,586.0 1519.0,586.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="1219.0" y="609.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idPaciente: Long</text>
+<text x="1219.0" y="630.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-contato: String</text>
+<polyline points="1206.0,644.0 1519.0,644.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="1219.0" y="665.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+realizarCadastro(): void</text>
+<text x="1219.0" y="686.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+alterarDados(): void</text>
+<text x="1219.0" y="707.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+consultarAgendamentos(): void</text>
+<rect x="25.0" y="900.0" width="313.0" height="255.0" rx="4" fill="#4a3410" stroke="#b57819" stroke-width="1.3"/>
+<text x="181.5" y="925.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Disponibilidade</text>
+<polyline points="25.0,938.0 338.0,938.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="38.0" y="961.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idDisponibilidade: Long</text>
+<text x="38.0" y="982.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-data: Date</text>
+<text x="38.0" y="1003.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-horaInicio: Time</text>
+<text x="38.0" y="1024.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-horaFim: Time</text>
+<text x="38.0" y="1045.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-status: String</text>
+<polyline points="25.0,1059.0 338.0,1059.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="38.0" y="1080.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+verificarDisponibilidade(): Boolean</text>
+<text x="38.0" y="1101.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+alterarHorario(): void</text>
+<text x="38.0" y="1122.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+reservar(): void</text>
+<text x="38.0" y="1143.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+liberar(): void</text>
+<rect x="418.0" y="900.0" width="313.0" height="234.0" rx="4" fill="#4a3410" stroke="#b57819" stroke-width="1.3"/>
+<text x="574.5" y="925.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Agendamento</text>
+<polyline points="418.0,938.0 731.0,938.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="431.0" y="961.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idAgendamento: Long</text>
+<text x="431.0" y="982.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-dataHora: DateTime</text>
+<text x="431.0" y="1003.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-status: String</text>
+<text x="431.0" y="1024.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-dataCriacao: DateTime</text>
+<polyline points="418.0,1038.0 731.0,1038.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="431.0" y="1059.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+criar(): void</text>
+<text x="431.0" y="1080.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+confirmar(): void</text>
+<text x="431.0" y="1101.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+cancelar(): void</text>
+<text x="431.0" y="1122.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+concluir(): void</text>
+<rect x="812.0" y="900.0" width="313.0" height="192.0" rx="4" fill="#4a3410" stroke="#b57819" stroke-width="1.3"/>
+<text x="968.5" y="925.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Atendimento</text>
+<polyline points="812.0,938.0 1125.0,938.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="825.0" y="961.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idAtendimento: Long</text>
+<text x="825.0" y="982.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-dataHora: DateTime</text>
+<text x="825.0" y="1003.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-status: String</text>
+<text x="825.0" y="1024.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-observacaoAdministrativa: String</text>
+<polyline points="812.0,1038.0 1125.0,1038.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="825.0" y="1059.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+registrar(): void</text>
+<text x="825.0" y="1080.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+alterarStatus(): void</text>
+<rect x="1662.0" y="900.0" width="313.0" height="213.0" rx="4" fill="#2e2d2a" stroke="#85837b" stroke-width="1.3"/>
+<text x="1818.5" y="925.0" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="normal">Notificacao</text>
+<polyline points="1662.0,938.0 1975.0,938.0" fill="none" stroke="#85837b" stroke-width="1"/>
+<text x="1675.0" y="961.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-idNotificacao: Long</text>
+<text x="1675.0" y="982.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-tipo: String</text>
+<text x="1675.0" y="1003.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-mensagem: String</text>
+<text x="1675.0" y="1024.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-status: String</text>
+<text x="1675.0" y="1045.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">-dataHora: DateTime</text>
+<polyline points="1662.0,1059.0 1975.0,1059.0" fill="none" stroke="#85837b" stroke-width="1"/>
+<text x="1675.0" y="1080.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+solicitarEnvio(): void</text>
+<text x="1675.0" y="1101.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">+atualizarStatus(): void</text>
+<polyline points="338.0,137.0 418.0,137.0" fill="none" stroke="#b8b5aa" stroke-width="1.4" marker-end="url(#diaO)"/>
+<text x="344.0" y="127.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..*</text>
+<text x="388.0" y="161.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">0..*</text>
+<polyline points="731.0,137.0 812.0,137.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="737.0" y="127.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..*</text>
+<text x="806.0" y="127.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">0..*</text>
+<polyline points="1125.0,137.0 1662.0,137.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="1133.0" y="127.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="1656.0" y="127.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">0..*</text>
+<polyline points="850.0,284.0 850.0,306.0 560.0,306.0 560.0,548.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="858.0" y="302.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="568.0" y="540.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..1</text>
+<polyline points="1090.0,284.0 1090.0,306.0 1440.0,306.0 1440.0,548.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="1098.0" y="302.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="1448.0" y="540.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..1</text>
+<polyline points="687.0,548.0 687.0,420.0 812.0,420.0" fill="none" stroke="#b8b5aa" stroke-width="1.4" marker-end="url(#tri)"/>
+<polyline points="1290.0,548.0 1290.0,420.0 1125.0,420.0" fill="none" stroke="#b8b5aa" stroke-width="1.4" marker-end="url(#tri)"/>
+<polyline points="731.0,638.0 812.0,638.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="739.0" y="628.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="806.0" y="628.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">0..*</text>
+<polyline points="1125.0,638.0 1206.0,638.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="1131.0" y="628.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..*</text>
+<text x="1198.0" y="628.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">1</text>
+<polyline points="418.0,678.0 180.0,678.0 180.0,900.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="410.0" y="668.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">1</text>
+<text x="188.0" y="892.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..*</text>
+<polyline points="500.0,782.0 500.0,900.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="508.0" y="800.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="508.0" y="892.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..*</text>
+<polyline points="1362.0,719.0 1362.0,868.0 650.0,868.0 650.0,900.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="1370.0" y="737.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="658.0" y="892.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..*</text>
+<polyline points="338.0,985.0 418.0,985.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="346.0" y="975.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="412.0" y="975.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">0..*</text>
+<polyline points="812.0,985.0 731.0,985.0" fill="none" stroke="#b8b5aa" stroke-width="1.4" marker-end="url(#diaF)"/>
+<text x="759.0" y="975.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="806.0" y="975.0" font-size="15" fill="#e8e6e1" text-anchor="end" font-weight="normal">0..1</text>
+<polyline points="575.0,1134.0 575.0,1174.0 1818.0,1174.0 1818.0,1113.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="583.0" y="1152.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">1</text>
+<text x="1826.0" y="1131.0" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="normal">0..*</text>
+<text x="1196.0" y="1166.0" font-size="15" fill="#e8e6e1" text-anchor="middle" font-weight="normal">gera notificações</text>
+<text x="25.0" y="1222.0" font-size="14" fill="#a9a7a0" text-anchor="start" font-weight="normal">Disponibilidade–Agendamento: no máximo um agendamento não cancelado por disponibilidade (RN-015).</text>
+<text x="25.0" y="1245.0" font-size="14" fill="#a9a7a0" text-anchor="start" font-weight="normal">Triângulo vazio: generalização | Losango vazio: agregação | Losango cheio: composição | # protegido · - privado · + público | Psicologo e Paciente herdam nome e status de CadastroPessoa</text>
+</svg>

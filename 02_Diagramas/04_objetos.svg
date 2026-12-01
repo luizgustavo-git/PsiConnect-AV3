@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800" font-family="Fira Sans, sans-serif">
+<defs>
+<marker id="tri" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L19,10 L1,19 Z" fill="#14141a" stroke="#b8b5aa" stroke-width="1.6"/></marker>
+<marker id="diaO" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,7 L12,1 L23,7 L12,13 Z" fill="#14141a" stroke="#b8b5aa" stroke-width="1.5"/></marker>
+<marker id="diaF" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,7 L12,1 L23,7 L12,13 Z" fill="#e8e6e1" stroke="#e8e6e1" stroke-width="1"/></marker>
+<marker id="openInc" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L13,7 L1,13" fill="none" stroke="#8f86e6" stroke-width="1.6"/></marker>
+<marker id="openExt" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L13,7 L1,13" fill="none" stroke="#2fbf8f" stroke-width="1.6"/></marker>
+<marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M1,1 L13,7 L1,13" fill="none" stroke="#b8b5aa" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#14141a"/>
+<rect x="19.0" y="38.0" width="290.0" height="86.0" rx="4" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="164.0" y="57.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">perfil1 : Perfil</text>
+<polyline points="19.0,66.0 309.0,66.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="29.0" y="83.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idPerfil = 1</text>
+<text x="29.0" y="99.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">nome = "Psicólogo"</text>
+<text x="29.0" y="115.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">descricao = "Acesso às funções profissionais"</text>
+<rect x="375.0" y="38.0" width="281.0" height="86.0" rx="4" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="515.5" y="57.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">perm1 : Permissao</text>
+<polyline points="375.0,66.0 656.0,66.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="385.0" y="83.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idPermissao = 1</text>
+<text x="385.0" y="99.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">codigo = "GERENCIAR_AGENDA"</text>
+<text x="385.0" y="115.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">descricao = "Permissão para gerenciar agenda"</text>
+<rect x="1190.0" y="38.0" width="235.0" height="102.0" rx="4" fill="#2e2d2a" stroke="#85837b" stroke-width="1.3"/>
+<text x="1307.5" y="57.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">auditoria1 : Auditoria</text>
+<polyline points="1190.0,66.0 1425.0,66.0" fill="none" stroke="#85837b" stroke-width="1"/>
+<text x="1200.0" y="83.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idAuditoria = 1</text>
+<text x="1200.0" y="99.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">acao = "CONFIRMAR_AGENDAMENTO"</text>
+<text x="1200.0" y="115.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">dataHora = 18/10/2026 10:24</text>
+<text x="1200.0" y="131.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">resultado = "SUCESSO"</text>
+<rect x="19.0" y="216.0" width="234.0" height="102.0" rx="4" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="136.0" y="235.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">usuario1 : Usuario</text>
+<polyline points="19.0,244.0 253.0,244.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="29.0" y="261.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idUsuario = 1</text>
+<text x="29.0" y="277.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">email = "carlos@exemplo.com"</text>
+<text x="29.0" y="293.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">senhaHash = "[hash protegido]"</text>
+<text x="29.0" y="309.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "ATIVO"</text>
+<rect x="319.0" y="216.0" width="225.0" height="118.0" rx="4" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="431.5" y="235.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">psicologo1 : Psicologo</text>
+<polyline points="319.0,244.0 544.0,244.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="329.0" y="261.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idPsicologo = 1</text>
+<text x="329.0" y="277.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">nome = "Carlos Mendes"</text>
+<text x="329.0" y="293.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">crp = "CRP fictício"</text>
+<text x="329.0" y="309.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "ATIVO"</text>
+<text x="329.0" y="325.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">areaAtuacao = "Clínica"</text>
+<rect x="609.0" y="216.0" width="226.0" height="102.0" rx="4" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="722.0" y="235.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">vinculo1 : VinculoPsicologoPaciente</text>
+<polyline points="609.0,244.0 835.0,244.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="619.0" y="261.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idVinculo = 1</text>
+<text x="619.0" y="277.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">dataInicio = 10/10/2026</text>
+<text x="619.0" y="293.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">dataFim = null</text>
+<text x="619.0" y="309.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "ATIVO"</text>
+<rect x="900.0" y="216.0" width="225.0" height="102.0" rx="4" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="1012.5" y="235.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">paciente1 : Paciente</text>
+<polyline points="900.0,244.0 1125.0,244.0" fill="none" stroke="#639927" stroke-width="1"/>
+<text x="910.0" y="261.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idPaciente = 1</text>
+<text x="910.0" y="277.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">nome = "Maria Souza"</text>
+<text x="910.0" y="293.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">contato = "Contato fictício"</text>
+<text x="910.0" y="309.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "ATIVO"</text>
+<rect x="1190.0" y="216.0" width="235.0" height="102.0" rx="4" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="1307.5" y="235.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">usuario2 : Usuario</text>
+<polyline points="1190.0,244.0 1425.0,244.0" fill="none" stroke="#7771c8" stroke-width="1"/>
+<text x="1200.0" y="261.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idUsuario = 2</text>
+<text x="1200.0" y="277.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">email = "maria@exemplo.com"</text>
+<text x="1200.0" y="293.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">senhaHash = "[hash protegido]"</text>
+<text x="1200.0" y="309.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "ATIVO"</text>
+<rect x="319.0" y="451.0" width="225.0" height="118.0" rx="4" fill="#4a3410" stroke="#b57819" stroke-width="1.3"/>
+<text x="431.5" y="470.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">disponibilidade1 : Disponibilidade</text>
+<polyline points="319.0,479.0 544.0,479.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="329.0" y="496.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idDisponibilidade = 1</text>
+<text x="329.0" y="512.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">data = 20/10/2026</text>
+<text x="329.0" y="528.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">horaInicio = 14:00</text>
+<text x="329.0" y="544.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">horaFim = 15:00</text>
+<text x="329.0" y="560.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "UTILIZADA"</text>
+<rect x="609.0" y="451.0" width="235.0" height="102.0" rx="4" fill="#4a3410" stroke="#b57819" stroke-width="1.3"/>
+<text x="726.5" y="470.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">agendamento1 : Agendamento</text>
+<polyline points="609.0,479.0 844.0,479.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="619.0" y="496.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idAgendamento = 1</text>
+<text x="619.0" y="512.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">dataHora = 20/10/2026 14:00</text>
+<text x="619.0" y="528.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "CONCLUIDO"</text>
+<text x="619.0" y="544.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">dataCriacao = 18/10/2026 10:20</text>
+<rect x="909.0" y="451.0" width="375.0" height="118.0" rx="4" fill="#2e2d2a" stroke="#85837b" stroke-width="1.3"/>
+<text x="1096.5" y="470.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">notificacao1 : Notificacao</text>
+<polyline points="909.0,479.0 1284.0,479.0" fill="none" stroke="#85837b" stroke-width="1"/>
+<text x="919.0" y="496.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idNotificacao = 1</text>
+<text x="919.0" y="512.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">tipo = "AGENDAMENTO_CONFIRMADO"</text>
+<text x="919.0" y="528.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">mensagem = "Agendamento confirmado para 20/10/2026 às 14h"</text>
+<text x="919.0" y="544.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "ENVIADA"</text>
+<text x="919.0" y="560.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">dataHora = 18/10/2026 10:25</text>
+<rect x="563.0" y="648.0" width="328.0" height="102.0" rx="4" fill="#4a3410" stroke="#b57819" stroke-width="1.3"/>
+<text x="727.0" y="667.0" font-size="13.5" fill="#e8e6e1" text-anchor="middle" text-decoration="underline">atendimento1 : Atendimento</text>
+<polyline points="563.0,676.0 891.0,676.0" fill="none" stroke="#b57819" stroke-width="1"/>
+<text x="573.0" y="693.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">idAtendimento = 1</text>
+<text x="573.0" y="709.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">dataHora = 20/10/2026 14:00</text>
+<text x="573.0" y="725.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">status = "REALIZADO"</text>
+<text x="573.0" y="741.0" font-size="11.5" fill="#e8e6e1" text-anchor="start" font-weight="normal">observacaoAdministrativa = "Atendimento realizado"</text>
+<polyline points="309.0,79.0 375.0,79.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="136.0,124.0 136.0,216.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="253.0,271.0 319.0,271.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="544.0,271.0 609.0,271.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="835.0,271.0 900.0,271.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="1125.0,271.0 1190.0,271.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="1308.0,140.0 1308.0,216.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="431.0,334.0 431.0,451.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="544.0,305.0 576.0,305.0 576.0,403.0 656.0,403.0 656.0,451.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="900.0,305.0 867.0,305.0 867.0,403.0 797.0,403.0 797.0,451.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="544.0,507.0 609.0,507.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="844.0,507.0 909.0,507.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<polyline points="726.0,553.0 726.0,648.0" fill="none" stroke="#b8b5aa" stroke-width="1.4"/>
+<text x="19.0" y="618.0" font-size="14" fill="#e8e6e1" text-anchor="start" font-weight="normal">Módulos</text>
+<rect x="19.0" y="632.0" width="14.0" height="14.0" rx="2" fill="#2b2850" stroke="#7771c8" stroke-width="1.3"/>
+<text x="43.0" y="644.0" font-size="12" fill="#e8e6e1" text-anchor="start" font-weight="normal">Segurança</text>
+<rect x="19.0" y="655.0" width="14.0" height="14.0" rx="2" fill="#1f3a1a" stroke="#639927" stroke-width="1.3"/>
+<text x="43.0" y="667.0" font-size="12" fill="#e8e6e1" text-anchor="start" font-weight="normal">Cadastros</text>
+<rect x="19.0" y="678.0" width="14.0" height="14.0" rx="2" fill="#4a3410" stroke="#b57819" stroke-width="1.3"/>
+<text x="43.0" y="690.0" font-size="12" fill="#e8e6e1" text-anchor="start" font-weight="normal">Agenda</text>
+<rect x="19.0" y="701.0" width="14.0" height="14.0" rx="2" fill="#2e2d2a" stroke="#85837b" stroke-width="1.3"/>
+<text x="43.0" y="713.0" font-size="12" fill="#e8e6e1" text-anchor="start" font-weight="normal">Controle e integração</text>
+<text x="19.0" y="760.0" font-size="11.5" fill="#a9a7a0" text-anchor="start" font-weight="normal" font-style="italic">Cenário: agendamento concluído com atendimento registrado. O nome de psicologo1 e paciente1 é herdado</text>
+<text x="19.0" y="776.0" font-size="11.5" fill="#a9a7a0" text-anchor="start" font-weight="normal" font-style="italic">de CadastroPessoa; usuario1 e usuario2 guardam apenas as credenciais. Todos os dados são fictícios.</text>
+</svg>

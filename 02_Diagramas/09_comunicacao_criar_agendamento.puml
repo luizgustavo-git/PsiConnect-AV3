@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title Diagrama de Comunicação — UC-010 Criar Agendamento
+rectangle "paciente:Paciente" as paciente #DDF0C4
+rectangle "<<boundary>>\ntelaAgendamento:TelaAgendamento" as tela #D6E8FA
+rectangle "<<control>>\nagendamentoController:AgendamentoController" as ctrl #E4E1FA
+rectangle "<<service>>\ndisponibilidadeService:DisponibilidadeService" as disp #FAD7C9
+rectangle "<<repository>>\nagendamentoRepository:AgendamentoRepository" as repo #FAE6BF
+rectangle "<<service>>\nauditoriaService:AuditoriaService" as aud #E4E3DE
+rectangle "<<service>>\nnotificacaoService:NotificacaoService" as notif #C6EFE0
+rectangle "<<external>>\nservicoExternoNotificacao:ServicoExternoNotificacao" as ext #E4E3DE
+
+paciente -- tela : 1: acessarAgendamento()\n6: selecionarHorario(idDisponibilidade)\n7: solicitarAgendamento()\n5: apresentarHorariosDisponiveis()\n10a.1 / 10b.1 / 10c.1: mostrarMensagem(erro)\n14 [agendamentoPersistido]: mostrarMensagem("Agendamento criado com sucesso")
+tela -- ctrl : 2: solicitarHorariosDisponiveis(idPsicologo)\n4: exibirHorariosDisponiveis(listaHorarios)\n8: criarAgendamento(idPaciente, idPsicologo, idDisponibilidade)\n10a [!horarioDisponivel]: exibirErro("Horário indisponível")\n10b [horarioDisponivel && !regrasAtendidas]: exibirErro("Agendamento não permitido")\n10c [falhaNaPersistencia, ex.: violação de UNIQUE]: exibirErro("Não foi possível criar o agendamento")\n13 [agendamentoPersistido]: exibirSucesso(idAgendamento)
+ctrl -- disp : 3: consultarDisponibilidades(idPsicologo)\n(3) listaHorariosDisponiveis\n9: validarDisponibilidade(idDisponibilidade, idPsicologo)\n(9) resultadoValidacao(horarioDisponivel, regrasAtendidas)
+ctrl -- repo : 10 [horarioDisponivel && regrasAtendidas]: salvarAgendamento(dadosAgendamento, status="CRIADO")\n(10) resultadoPersistencia(idAgendamento ou falha)
+ctrl -- aud : 11 [agendamentoPersistido]: registrarEvento(idUsuario, "CRIAR_AGENDAMENTO", "SUCESSO")\n(11) auditoriaRegistrada
+ctrl -- notif : 12 [agendamentoPersistido]: solicitarNotificacao(idAgendamento, "AGENDAMENTO_CRIADO")\n(12) statusNotificacao
+notif -- ext : 12.1: enviarNotificacao(dadosNotificacao)\n(12.1) resultadoEnvio
+note bottom of notif : 12.3a [notificacaoEnviada]: atualizarStatusNotificacao("ENVIADA")\n12.3b [falhaNoEnvio]: atualizarStatusNotificacao("FALHA")
+note bottom of ext : Falha na notificação (12.3b): o agendamento permanece CRIADO e não é apagado.
+note bottom of repo : Falha de persistência (10c): nenhum agendamento é criado; sem auditoria nem notificação de sucesso.
+@enduml

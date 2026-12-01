@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title Diagrama de Pacotes — PsiConnect (Organização Modular)
+package "PsiConnect" {
+  package IdentidadeEAcesso #E4E1FA {
+  }
+  package Pacientes #DDF0C4 {
+  }
+  package Psicologos #DDF0C4 {
+  }
+  package Administracao #D6E8FA {
+  }
+  package Agenda #FAE6BF {
+  }
+  package Atendimentos #FAD7C9 {
+  }
+  package Notificacoes #C6EFE0 {
+  }
+  package Auditoria #E4E3DE {
+  }
+}
+package ServicoExternoNotificacao <<external>> #E4E3DE {
+}
+note right of IdentidadeEAcesso : Usuario · Perfil · Permissao\nAutenticação, perfis, permissões e controle de acesso
+note right of Pacientes : Paciente\nDados do paciente e status
+note right of Psicologos : Psicologo\nCadastro e perfil profissional
+note right of Administracao : VinculoPsicologoPaciente\nGestão de pacientes e vínculos
+note right of Agenda : Disponibilidade · Agendamento\nAgendamentos e ciclo de vida
+note right of Atendimentos : Atendimento\nRegistro administrativo
+note right of Notificacoes : Notificacao\nInovação: notificações automáticas\n(sem seta Notificacoes -> Agenda, para evitar dependência circular)
+note right of Auditoria : Auditoria\nRastreamento de operações e consulta autorizada
+Administracao ..> IdentidadeEAcesso
+Auditoria ..> IdentidadeEAcesso
+Pacientes ..> IdentidadeEAcesso
+Psicologos ..> IdentidadeEAcesso
+Agenda ..> IdentidadeEAcesso
+Administracao ..> Pacientes
+Agenda ..> Pacientes
+Administracao ..> Psicologos
+Agenda ..> Psicologos
+Atendimentos ..> Psicologos
+Atendimentos ..> Agenda
+Administracao ..> Auditoria
+Agenda ..> Auditoria
+Atendimentos ..> Auditoria
+Agenda ..> Notificacoes
+Notificacoes ..> ServicoExternoNotificacao
+@enduml

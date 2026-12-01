@@ -1,0 +1,73 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title UC-012 — Confirmar Agendamento
+
+actor Paciente #DDF0C4
+participant TelaMeusAgendamentos <<boundary>> #D6E8FA
+participant AgendamentoController <<control>> #E4E1FA
+participant AgendamentoService <<service>> #FAD7C9
+participant AgendamentoRepository <<repository>> #FAE6BF
+participant AuditoriaService <<service>> #E4E3DE
+participant NotificacaoService <<service>> #C6EFE0
+participant ServicoExternoNotificacao <<external>> #E4E3DE
+
+Paciente -> TelaMeusAgendamentos : acessarMeusAgendamentos()
+TelaMeusAgendamentos -> AgendamentoController : consultarMeusAgendamentos(idPaciente)
+AgendamentoController -> AgendamentoService : listarAgendamentos(idPaciente)
+AgendamentoService -> AgendamentoRepository : buscarPorPaciente(idPaciente)
+AgendamentoRepository --> AgendamentoService : listaAgendamentos
+AgendamentoService --> AgendamentoController : listaAgendamentos
+AgendamentoController -> TelaMeusAgendamentos : exibirAgendamentos(listaAgendamentos)
+TelaMeusAgendamentos -> Paciente : apresentarAgendamentos()
+Paciente -> TelaMeusAgendamentos : selecionarAgendamento(idAgendamento)
+Paciente -> TelaMeusAgendamentos : solicitarConfirmacao()
+TelaMeusAgendamentos -> AgendamentoController : confirmarAgendamento(idAgendamento, idPaciente)
+AgendamentoController -> AgendamentoService : validarConfirmacao(idAgendamento, idPaciente)
+AgendamentoService -> AgendamentoRepository : buscarPorId(idAgendamento)
+AgendamentoRepository --> AgendamentoService : dadosAgendamento
+AgendamentoService --> AgendamentoController : resultadoValidacao(existe, pertencePaciente, statusPermitido, horarioValido)
+alt [existe && pertencePaciente && statusPermitido && horarioValido]
+AgendamentoController -> AgendamentoService : confirmar(idAgendamento)
+AgendamentoService -> AgendamentoRepository : atualizarStatus(idAgendamento, "CONFIRMADO")
+AgendamentoRepository --> AgendamentoService : resultadoAtualizacao(linhasAfetadas)
+note over AgendamentoService, AgendamentoRepository : Atualização condicional: só altera o status se ele ainda\nfor CRIADO; se outro processo o tiver alterado, nenhuma\nlinha é afetada e a alteração do outro processo é preservada.
+alt [linhasAfetadas == 1]
+AgendamentoService --> AgendamentoController : confirmacaoRealizada
+AgendamentoController -> AuditoriaService : registrarEvento(idUsuario, "CONFIRMAR_AGENDAMENTO", "SUCESSO")
+AuditoriaService --> AgendamentoController : auditoriaRegistrada
+AgendamentoController -> NotificacaoService : solicitarNotificacao(idAgendamento, "AGENDAMENTO_CONFIRMADO")
+NotificacaoService -> ServicoExternoNotificacao : enviarNotificacao(dadosNotificacao)
+ServicoExternoNotificacao --> NotificacaoService : resultadoEnvio
+alt [notificacaoEnviada]
+NotificacaoService -> NotificacaoService : atualizarStatusNotificacao("ENVIADA")
+else [falhaNoEnvio]
+NotificacaoService -> NotificacaoService : atualizarStatusNotificacao("FALHA")
+note over NotificacaoService : A falha na notificação\nnão desfaz a confirmação\ndo agendamento.
+end
+NotificacaoService --> AgendamentoController : statusNotificacao
+AgendamentoController -> TelaMeusAgendamentos : exibirSucesso(idAgendamento)
+TelaMeusAgendamentos -> Paciente : mostrarMensagem("Agendamento confirmado com sucesso")
+else [linhasAfetadas == 0: status alterado por outro processo]
+AgendamentoService --> AgendamentoController : conflitoDeStatus
+AgendamentoController -> TelaMeusAgendamentos : exibirErro("O agendamento foi alterado. Atualize e tente novamente")
+TelaMeusAgendamentos -> Paciente : mostrarMensagem(erro)
+note over Paciente, TelaMeusAgendamentos : Nenhuma confirmação é registrada; sem auditoria de sucesso e sem notificação de sucesso
+end
+else [!existe]
+AgendamentoController -> TelaMeusAgendamentos : exibirErro("Agendamento não encontrado")
+TelaMeusAgendamentos -> Paciente : mostrarMensagem(erro)
+note over Paciente, TelaMeusAgendamentos : Nenhuma atualização é feita e nenhuma notificação de sucesso é enviada
+else [existe && !pertencePaciente]
+AgendamentoController -> TelaMeusAgendamentos : exibirErro("Você não tem permissão para confirmar este agendamento")
+TelaMeusAgendamentos -> Paciente : mostrarMensagem(erro)
+note over Paciente, TelaMeusAgendamentos : Nenhuma atualização do agendamento é feita
+else [existe && pertencePaciente && (!statusPermitido || !horarioValido)]
+AgendamentoController -> TelaMeusAgendamentos : exibirErro("Este agendamento não pode ser confirmado")
+TelaMeusAgendamentos -> Paciente : mostrarMensagem(erro)
+note over Paciente, TelaMeusAgendamentos : O status do agendamento não é alterado
+end
+@enduml

@@ -1,0 +1,74 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title Diagrama de Componentes — PsiConnect
+skinparam componentStyle uml2
+component "InterfaceWebPsiConnect\nAutenticação · Autocadastro · Horários · Agendamentos · Registro de atendimentos · Administração" as InterfaceWebPsiConnect #D6E8FA
+component "IdentidadeEAcesso\nAutenticação, sessão, perfis e permissões" as IdentidadeEAcesso #E4E1FA
+component "Psicologos\nDados e perfil profissional" as Psicologos #DDF0C4
+component "Pacientes\nAutocadastro e dados" as Pacientes #DDF0C4
+component "Administracao\nUsuários, pacientes, psicólogos e vínculos" as Administracao #D6E8FA
+component "Auditoria\nEventos e rastreio" as Auditoria #E4E3DE
+component "Atendimentos\nRegistro de atendimentos" as Atendimentos #FAD7C9
+component "Agenda\nAgendamentos e ciclo de vida" as Agenda #FAE6BF
+component "Notificacoes\nInovação: notificações automáticas" as Notificacoes #C6EFE0
+component "PersistenciaPsiConnect\nAcesso lógico aos dados · único componente que acessa o banco" as PersistenciaPsiConnect #E4E3DE
+database "BancoDeDadosPsiConnect\nEntidades do DER (13 tabelas)" as BancoDeDadosPsiConnect #E4E3DE
+component "<<external>>\nServicoExternoNotificacao" as Ext #E4E3DE
+
+interface IAutenticacao
+interface IPsicologos
+interface IPacientes
+interface IAdministracao
+interface IAgenda
+interface IAtendimentos
+interface IAuditoria
+interface INotificacoes
+interface IPersistencia
+interface IEnvioNotificacao
+
+IdentidadeEAcesso -( IAutenticacao
+Psicologos -( IPsicologos
+Pacientes -( IPacientes
+Administracao -( IAdministracao
+Agenda -( IAgenda
+Atendimentos -( IAtendimentos
+Auditoria -( IAuditoria
+Notificacoes -( INotificacoes
+PersistenciaPsiConnect -( IPersistencia
+Ext -( IEnvioNotificacao
+
+' Obs.: em PlantUML, "-(" desenha a interface fornecida; use ..> para o consumo
+InterfaceWebPsiConnect ..> IAutenticacao
+InterfaceWebPsiConnect ..> IAdministracao
+InterfaceWebPsiConnect ..> IPsicologos
+InterfaceWebPsiConnect ..> IPacientes
+InterfaceWebPsiConnect ..> IAgenda
+InterfaceWebPsiConnect ..> IAtendimentos
+Administracao ..> IAutenticacao
+Administracao ..> IPsicologos
+Administracao ..> IPacientes
+Administracao ..> IAuditoria
+Agenda ..> IAutenticacao
+Agenda ..> IPsicologos
+Agenda ..> IPacientes
+Agenda ..> IAuditoria
+Agenda ..> INotificacoes
+Atendimentos ..> IAutenticacao
+Atendimentos ..> IAgenda
+Atendimentos ..> IPsicologos
+Atendimentos ..> IAuditoria
+Notificacoes ..> IEnvioNotificacao
+IdentidadeEAcesso ..> IPersistencia
+Psicologos ..> IPersistencia
+Pacientes ..> IPersistencia
+Administracao ..> IPersistencia
+Auditoria ..> IPersistencia
+Atendimentos ..> IPersistencia
+Agenda ..> IPersistencia
+Notificacoes ..> IPersistencia
+PersistenciaPsiConnect ..> BancoDeDadosPsiConnect
+@enduml

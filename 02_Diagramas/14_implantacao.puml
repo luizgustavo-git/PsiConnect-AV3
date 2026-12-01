@@ -1,0 +1,64 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+title Diagrama de Implantação — PsiConnect\n(proposta acadêmica de implantação)
+
+node "<<device>>\nDispositivo do Usuário\n(computadores, notebooks, tablets e smartphones;\nperfis: Administrador, Psicólogo, Cliente/Paciente, Atendente opcional)" as DEV #D6E8FA {
+  node "<<executionEnvironment>>\nNavegador Web" as NAV #D6E8FA
+}
+
+rectangle "Infraestrutura PsiConnect" as INFRA #F5F5FF {
+  node "<<device>>\nServidor de Aplicação" as APP #E4E1FA {
+    node "<<executionEnvironment>>\nAmbiente de Execução Web" as ENV #E4E1FA {
+      artifact "InterfaceWebPsiConnect\n(telas de autenticação, autocadastro,\nadministração, agenda e registro de atendimentos)" as A1
+      artifact "AplicacaoPsiConnect\n(módulos: IdentidadeEAcesso, Administracao, Psicologos,\nPacientes, Agenda, Atendimentos, Auditoria, Notificacoes)" as A2
+      artifact "PersistenciaPsiConnect\n(acesso aos dados, consultas, transações\ne integridade das operações)" as A3
+    }
+  }
+  node "<<device>>\nServidor de Banco de Dados" as DB #FAE6BF {
+    node "<<executionEnvironment>>\nSGBD Relacional" as SGBD #FAE6BF {
+      artifact "EsquemaBancoDadosPsiConnect\n(13 tabelas do DER lógico:\nUSUARIO, PERFIL, PERMISSAO, USUARIO_PERFIL, PERFIL_PERMISSAO,\nPSICOLOGO, PACIENTE, VINCULO_PSICOLOGO_PACIENTE,\nDISPONIBILIDADE, AGENDAMENTO, ATENDIMENTO, AUDITORIA, NOTIFICACAO)" as SCH
+    }
+  }
+}
+
+node "<<device>>\nServidor Externo de Notificações\n(externo à infraestrutura da PsiConnect)" as EXT #E4E3DE;line.dashed {
+  node "<<executionEnvironment>>\nAmbiente do Provedor Externo" as PROV #E4E3DE;line.dashed {
+    artifact "API de Notificações\n(receber solicitações de envio, processar notificações,\nretornar o resultado: sucesso ou falha)" as API
+  }
+}
+
+DEV -right- APP : HTTPS/TLS\nAcesso à plataforma · solicitações · respostas\n(comunicação protegida)
+APP -down- DB : Conexão SQL protegida (preferencialmente TLS)\nConsultar · persistir · atualizar · transações\n(rede privada ou restrita)
+APP -right- EXT : HTTPS/REST\nSolicitar envio de notificações\nReceber o resultado do envio
+
+note as N1
+Comunicação protegida por HTTPS/TLS.
+end note
+note as N2
+Ausência de prontuários, diagnósticos
+e informações clínicas.
+end note
+note as N3
+Controle de acesso baseado em perfis e permissões.
+Senhas armazenadas por meio de hash seguro.
+Registro de auditoria das operações relevantes.
+end note
+note as N4
+Banco de dados sem acesso público direto;
+acessado apenas pela camada de persistência.
+end note
+note as N5
+Envio somente das informações mínimas
+necessárias ao serviço externo.
+Falhas de notificação não desfazem automaticamente
+agendamentos já persistidos.
+end note
+DEV .down. N1
+N1 .down. N2
+APP .. N3
+DB .. N4
+EXT .down. N5
+@enduml

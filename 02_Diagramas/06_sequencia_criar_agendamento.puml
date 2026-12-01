@@ -1,0 +1,62 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title UC-010 — Criar Agendamento
+
+actor Paciente #DDF0C4
+participant TelaAgendamento <<boundary>> #D6E8FA
+participant AgendamentoController <<control>> #E4E1FA
+participant DisponibilidadeService <<service>> #FAD7C9
+participant AgendamentoRepository <<repository>> #FAE6BF
+participant AuditoriaService <<service>> #E4E3DE
+participant NotificacaoService <<service>> #C6EFE0
+participant ServicoExternoNotificacao <<external>> #E4E3DE
+
+Paciente -> TelaAgendamento : acessarAgendamento()
+TelaAgendamento -> AgendamentoController : solicitarHorariosDisponiveis(idPsicologo)
+AgendamentoController -> DisponibilidadeService : consultarDisponibilidades(idPsicologo)
+DisponibilidadeService --> AgendamentoController : listaHorariosDisponiveis
+AgendamentoController -> TelaAgendamento : exibirHorariosDisponiveis(listaHorarios)
+TelaAgendamento -> Paciente : apresentarHorariosDisponiveis()
+Paciente -> TelaAgendamento : selecionarHorario(idDisponibilidade)
+Paciente -> TelaAgendamento : solicitarAgendamento()
+TelaAgendamento -> AgendamentoController : criarAgendamento(idPaciente, idPsicologo, idDisponibilidade)
+AgendamentoController -> DisponibilidadeService : validarDisponibilidade(idDisponibilidade, idPsicologo)
+DisponibilidadeService --> AgendamentoController : resultadoValidacao(horarioDisponivel, regrasAtendidas)
+note over AgendamentoController, DisponibilidadeService : horarioDisponivel = disponibilidade futura, válida e sem agendamento ativo (cancelados liberam o horário)
+alt [horarioDisponivel && regrasAtendidas]
+AgendamentoController -> AgendamentoRepository : salvarAgendamento(dadosAgendamento, status="CRIADO")
+AgendamentoRepository --> AgendamentoController : resultadoPersistencia(idAgendamento ou falha)
+alt [agendamentoPersistido]
+AgendamentoController -> AuditoriaService : registrarEvento(idUsuario, "CRIAR_AGENDAMENTO", "SUCESSO")
+AuditoriaService --> AgendamentoController : auditoriaRegistrada
+AgendamentoController -> NotificacaoService : solicitarNotificacao(idAgendamento, "AGENDAMENTO_CRIADO")
+NotificacaoService -> ServicoExternoNotificacao : enviarNotificacao(dadosNotificacao)
+ServicoExternoNotificacao --> NotificacaoService : resultadoEnvio
+alt [notificacaoEnviada]
+NotificacaoService -> NotificacaoService : atualizarStatus("ENVIADA")
+else [falhaNoEnvio]
+NotificacaoService -> NotificacaoService : atualizarStatus("FALHA")
+note over NotificacaoService : Agendamento mantido;\ntratamento posterior
+end
+NotificacaoService --> AgendamentoController : statusNotificacao
+AgendamentoController -> TelaAgendamento : exibirSucesso(idAgendamento)
+TelaAgendamento -> Paciente : mostrarMensagem("Agendamento criado com sucesso")
+else [falhaNaPersistencia: erro de gravação ou violação de UNIQUE(id_disponibilidade_ativa) em operação concorrente]
+AgendamentoController -> TelaAgendamento : exibirErro("Não foi possível criar o agendamento")
+TelaAgendamento -> Paciente : mostrarMensagem(erro)
+note over Paciente, TelaAgendamento : Nenhum agendamento é persistido; sem auditoria de sucesso e sem notificação de sucesso
+end
+else [!horarioDisponivel]
+AgendamentoController -> TelaAgendamento : exibirErro("Horário indisponível")
+TelaAgendamento -> Paciente : mostrarMensagem(erro)
+note over Paciente, TelaAgendamento : Nenhum agendamento é criado e nenhuma notificação de sucesso é enviada
+else [horarioDisponivel && !regrasAtendidas]
+AgendamentoController -> TelaAgendamento : exibirErro("Agendamento não permitido")
+TelaAgendamento -> Paciente : mostrarMensagem(erro)
+note over Paciente, TelaAgendamento : Nenhum novo agendamento é persistido
+end
+@enduml

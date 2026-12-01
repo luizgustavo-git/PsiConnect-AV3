@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+title Diagrama de Contexto — PsiConnect
+
+actor "Administrador" as adm #D6E8FA
+actor "Psicólogo" as psi #DDF0C4
+actor "Cliente/Paciente" as pac #DDF0C4
+actor "Atendente\n(ator opcional)" as ate #FAE6BF
+rectangle "<<external>>\nServiço Externo de Notificações\nInovação: notificações automáticas" as ext #E4E3DE;line.dashed
+
+rectangle "PsiConnect\nPlataforma Integrada de Gestão para Psicólogos" as sys #E4E1FA {
+}
+
+adm -down-> sys : Autenticar e encerrar sessão\nGerenciar usuários, perfis e permissões\nGerenciar pacientes (conforme permissões administrativas)\nGerenciar psicólogos\nVincular pacientes a psicólogos\nConsultar auditoria
+sys -up-> adm : Informações administrativas\nDados cadastrais de pacientes\nConfirmação das operações\nRegistros de auditoria
+
+pac -down-> sys : Realizar o próprio cadastro\nAutenticar e encerrar sessão\nConsultar e atualizar os próprios dados\nCriar agendamentos\nConsultar agendamentos\nConfirmar agendamentos\nCancelar agendamentos\nConsultar o próprio histórico administrativo autorizado
+sys -up-> pac : Informações cadastrais\nHorários disponíveis\nInformações dos agendamentos\nConfirmações das operações\nHistórico administrativo autorizado
+
+psi -up-> sys : Autenticar e encerrar sessão\nGerenciar disponibilidade\nGerenciar o próprio perfil profissional\nConsultar pacientes vinculados\nConsultar agenda e agendamentos\nRegistrar atendimento administrativo\nConsultar histórico administrativo
+sys -down-> psi : Horários e agendamentos\nDados do perfil profissional\nPacientes vinculados\nConfirmação dos registros\nHistórico administrativo autorizado
+
+ate -up-> sys : Autenticar e encerrar sessão\nCadastrar e consultar pacientes (apenas dados administrativos)\nSolicitar apoio às rotinas administrativas autorizadas
+sys -down-> ate : Dados administrativos de pacientes autorizados\nResultado das operações permitidas
+
+sys -down-> ext : Solicitar envio de notificações de criação,\nconfirmação e cancelamento de agendamentos
+ext -up-> sys : Retornar resultado do envio\nInformar sucesso ou falha
+
+note bottom of ext : O serviço externo não acessa diretamente o banco de dados da PsiConnect.
+note bottom of ate : Sem acesso a informações restritas nem a operações pessoais do paciente.
+@enduml

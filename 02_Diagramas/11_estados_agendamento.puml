@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam sequenceMessageAlign center
+title Diagrama de Estados — Ciclo de Vida do Agendamento
+state CRIADO #D6E8FA : aguardando confirmação
+state CONFIRMADO #E4E1FA : aguardando o atendimento
+state CANCELADO #F9D3D3 : cancelado conforme as regras
+state CONCLUIDO #DDF0C4 : atendimento registrado
+[*] --> CRIADO : UC-010 criarAgendamento() \\n[disponibilidadeValida && regrasAtendidas] \\n/ persistirAgendamento()
+CRIADO --> CONFIRMADO : UC-012 confirmarAgendamento() \\n[pacienteAutorizado && confirmacaoPermitida] \\n/ atualizarStatus(CONFIRMADO)
+CRIADO --> CANCELADO : UC-013 cancelarAgendamento() \\n[pacienteAutorizado && cancelamentoPermitido] \\n/ atualizarStatus(CANCELADO) \\n liberarDisponibilidade()
+CONFIRMADO --> CANCELADO : UC-013 cancelarAgendamento() \\n[pacienteAutorizado && cancelamentoPermitido] \\n/ atualizarStatus(CANCELADO) \\n liberarDisponibilidade()
+CONFIRMADO --> CONCLUIDO : UC-014 registrarAtendimento() \\n[psicologoAutorizado && atendimentoPermitido] \\n/ registrarAtendimentoAdministrativo()
+CANCELADO --> [*]
+CONCLUIDO --> [*]
+note right of CRIADO : As operações de criação, confirmação, cancelamento e conclusão podem gerar registros de auditoria e solicitações de notificação. Essas ações não alteram os quatro estados de negócio definidos.
+note right of CONFIRMADO : O registro do atendimento e a atualização do agendamento devem ocorrer na mesma transação. Se a operação falhar, o agendamento permanece CONFIRMADO.
+@enduml
