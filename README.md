@@ -46,6 +46,9 @@ Os arquivos `.puml` abrem no PlantUML. Os arquivos `.svg` podem ser editados em 
 
 O vídeo pitch tem participação de Tiago (introdução, problema e solução), Carlos (modelagem e arquitetura) e Stephanie (qualidade e conclusão).
 
+## Histórico do desenvolvimento
+O trabalho foi desenvolvido entre agosto e dezembro de 2026. As versões anteriores foram produzidas em documentos de trabalho da equipe, e o repositório foi criado na consolidação final. A linha do tempo completa, com as datas de cada etapa, está em [VERSOES.md](VERSOES.md).
+
 ## Resumo da entrega
 - Dossiê com 71 páginas: visão, requisitos (21 RF, 12 RNF, 18 RN, 17 US, 28 CA), 21 casos de uso especificados, modelo de domínio com 12 classes (uma abstrata), persistência com 13 tabelas, 14 diagramas, plano de qualidade ISO/IEC 25010:2023, matriz de rastreabilidade e autoavaliação do processo (ISO/IEC/IEEE 12207 e família ISO/IEC 330xx).
 - Inovação: notificações automáticas de criação, confirmação e cancelamento de agendamentos, integradas de forma conceitual a um serviço externo.
