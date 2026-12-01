@@ -49,6 +49,6 @@ O vídeo pitch tem participação de Tiago (introdução, problema e solução),
 ## Resumo da entrega
 - Dossiê com 71 páginas: visão, requisitos (21 RF, 12 RNF, 18 RN, 17 US, 28 CA), 21 casos de uso especificados, modelo de domínio com 12 classes (uma abstrata), persistência com 13 tabelas, 14 diagramas, plano de qualidade ISO/IEC 25010:2023, matriz de rastreabilidade e autoavaliação do processo (ISO/IEC/IEEE 12207 e família ISO/IEC 330xx).
 - Inovação: notificações automáticas de criação, confirmação e cancelamento de agendamentos, integradas de forma conceitual a um serviço externo.
-- Vídeo pitch em MP4 (aproximadamente 5min53s).
+- Vídeo pitch em MP4 (aproximadamente 5min52s).
 
 Não há código executável nem instruções de instalação, pois o escopo da AV3 é a modelagem.
